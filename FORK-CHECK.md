@@ -20,7 +20,7 @@ reminds when the date above is more than a month old.
    arm64; anything for scripting, headless runs, tracing, recording,
    deterministic time. Not: iOS, Android, Windows-only, JIT, Metal/gfxaccel,
    Mac OS X guests - unless a commit also fixes a generic bug.
-4. Look at Ploos-AS/MacSandbox even when quiet (below), and at the other
+4. Look at Ploos-AS/MacSandbox and cat7/macemu-cat7 even when quiet (below), and at the other
    emulators under "Other emulators to watch".
    `changed` never lists a branch that has not moved since it entered
    `fork-heads.tsv`. Every branch that was there on 2026-11-06 was reviewed
@@ -165,3 +165,18 @@ Look at each at every check and note what changed.
 | Project | Seen | What | Why not yet | Look for |
 |---|---|---|---|---|
 | [md0-code/Livadix](https://github.com/md0-code/Livadix) | 2026-11-25: first public version v0.37.27 (one squashed commit, GPL-3.0, C) | Chip-level emulator of 125 68k and Old World PowerPC Macs and the Pippin, with Apple's ROMs; 68k with Motorola's cycle timing, PowerPC a flat cost per instruction. Headless runs: `--hidden`, `--frames N --screenshot`, `--key CODE@N` (ADB), `--wav`, `--unthrottled` | Windows and Linux builds only (no macOS); no debugger, memory access or monitor port, so it replaces neither emumonitor nor MAME's Lua nor Unicorn; unknown author and history. Would only be a second hardware-level reference where Basilisk II / SheepShaver differ from real hardware (timing, sound chip, VIA) - MAME covers that today | a macOS build, a debugger or scripting of the running machine; release binaries are not run, only builds from source after asking |
+| [pappadf/granny-smith](https://github.com/pappadf/granny-smith) | 2026-11-26: v0.10.1, active since 2026-02 (MIT, C) | Browser-first hardware-level emulator of 24 models, Lisa 2 to Beige G3 and the Apple Network Server, with unpatched ROMs; NuBus / PCI video cards (Rage 128 and Voodoo2 3D over WebGPU). An object model of every subsystem, reachable from a console and from **Lua scripts: breakpoints, watchpoints, logpoints**; a native headless build (`make headless`) | not built or tried yet; browser first (the native build is a CLI) | the strongest candidate here: when a hardware-level comparison is needed, try it next to MAME (headless build on macOS, Lua reading the running original) |
+| [mcbridet/Blue](https://github.com/mcbridet/Blue) | 2026-11-26: first commits 2026-11-15 (GPL-2.0-only, C) | Runs Mac OS 8.5 - 9.2.2 by replacing only the NanoKernel; the machine looks like an original iMac (New World, boots the "Mac OS ROM" file). PowerPC JIT on Apple silicon, RAVE / OpenGL on Metal, InputSprocket pads; runs without a window, input scripts, and **reproducible runs** in instruction time (the same run every time, down to the instruction) | our ports are 68k games; only Mac OS 8.5+; very new | a deterministic SheepShaver replacement for a later PowerPC game (screenshots and input scripted, the same run twice) |
+| [habib256/pom68k](https://github.com/habib256/pom68k) | 2026-11-26: v0.3, first commit 2026-11-22 | 68k Macs, 58 profiles from the 128K to the Quadra 950; Moira interpreter as accuracy oracle (the Plus cycle-exact) plus a JIT; firmware-level ADB / Egret / Cuda with user dumps; **debugger window** (registers, memory, disassembly, breakpoints, watchpoints, histories), save states; macOS Universal 2 builds | four days old; its debugger is a GUI, nothing drives it from outside | a scripting or remote interface to the debugger, a headless mode that reads memory |
+
+## cat7/macemu-cat7
+
+Cat_7's (emaculation.com moderator) copy of kanjitalk755/macemu, not a GitHub
+fork, so it is listed in `fork-check.sh` by hand. State on 2026-11-26: one
+branch, `usb-passthrough`, worked on since 2026-11-23: USB devices of the host
+passed through to SheepShaver (root hub, bulk and interrupt transfers,
+hotplug; on macOS it restarts as root), sound input, a stand-in
+`SndHWUtilitiesLib` for the Sound control panel, a macOS build with SDL3 and
+libusb. Nothing our runs need; watch it for fixes in the shared core.
+Found through adespoton's "2026 Emulator Rollup" on emaculation.com
+(2026-11-25, viewtopic.php?p=83172), which also listed the emulators above.

@@ -16,7 +16,9 @@
 #                            reminder, only in sessions under the ports folder
 #
 # Watched: every fork of kanjitalk755/macemu, the PocketShaver family (carbjo and
-# its forks) and ouro-macemu's sources. Needs gh (logged in) and git.
+# its forks), copies outside GitHub's fork network (Ploos-AS/MacSandbox,
+# cat7/macemu-cat7; "ahead" cannot compare those and reports "compare failed")
+# and ouro-macemu's sources. Needs gh (logged in) and git.
 set -e
 # Where the script was started and its own path, taken before the cd below changes $PWD
 # and makes a relative $0 useless. The hook falls back to the first when Claude Code
@@ -33,6 +35,7 @@ repos() {
         echo carbjo/PocketShaver
         gh api --paginate 'repos/carbjo/PocketShaver/forks?per_page=100' --jq '.[].full_name'
         echo Ploos-AS/MacSandbox
+        echo cat7/macemu-cat7        # a copy of kanjitalk755/macemu, not a GitHub fork
     } | grep -v '^metalsnake-classic-mac-ports/' | sort -u
 }
 
