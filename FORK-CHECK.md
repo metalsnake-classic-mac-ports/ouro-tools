@@ -20,7 +20,8 @@ reminds when the date above is more than a month old.
    arm64; anything for scripting, headless runs, tracing, recording,
    deterministic time. Not: iOS, Android, Windows-only, JIT, Metal/gfxaccel,
    Mac OS X guests - unless a commit also fixes a generic bug.
-4. Look at Ploos-AS/MacSandbox even when quiet (below).
+4. Look at Ploos-AS/MacSandbox even when quiet (below), and at the other
+   emulators under "Other emulators to watch".
    `changed` never lists a branch that has not moved since it entered
    `fork-heads.tsv`. Every branch that was there on 2026-11-06 was reviewed
    once on 2026-11-16 (below); to repeat that for all branches,
@@ -155,3 +156,12 @@ runtime sessions) for malware analysis. State on 2026-11-14 (unchanged since
 2026-11-06): last commit 2026-09-12; it does not record the guest's A-line traps (Toolbox calls),
 and its event counter stops at 4096. Not usable to trace a game yet;
 Classetta's `--trace-traps` and Unicorn remain the tools for that.
+
+## Other emulators to watch
+
+Not macemu forks, but emulators that could replace or back up one of ours.
+Look at each at every check and note what changed.
+
+| Project | Seen | What | Why not yet | Look for |
+|---|---|---|---|---|
+| [md0-code/Livadix](https://github.com/md0-code/Livadix) | 2026-11-25: first public version v0.37.27 (one squashed commit, GPL-3.0, C) | Chip-level emulator of 125 68k and Old World PowerPC Macs and the Pippin, with Apple's ROMs; 68k with Motorola's cycle timing, PowerPC a flat cost per instruction. Headless runs: `--hidden`, `--frames N --screenshot`, `--key CODE@N` (ADB), `--wav`, `--unthrottled` | Windows and Linux builds only (no macOS); no debugger, memory access or monitor port, so it replaces neither emumonitor nor MAME's Lua nor Unicorn; unknown author and history. Would only be a second hardware-level reference where Basilisk II / SheepShaver differ from real hardware (timing, sound chip, VIA) - MAME covers that today | a macOS build, a debugger or scripting of the running machine; release binaries are not run, only builds from source after asking |
