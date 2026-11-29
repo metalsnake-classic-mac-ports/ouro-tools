@@ -41,6 +41,7 @@ the source named), add it to ouro-macemu's README list, rebuild with
 | Fork | Commit | What | Note |
 |---|---|---|---|
 | RandoOnSteam/PocketShaver | `dab4f849`, `3d8c410e`, `495096d4`, `4c08ce77` | SoundBase emulation and VIA redirect (behind `MACEMU_USEVIASOUNDBASE`, ~120 lines in `audio.cpp`): sound for games that write the sound buffer and VIA directly (Populous) | watch: would matter if a port's original plays sound through SoundBase; mixed with SFL / SDL3 changes, would need splitting |
+| kanjitalk755/macemu | issues [#333](https://github.com/kanjitalk755/macemu/issues/333) / [#335](https://github.com/kanjitalk755/macemu/issues/335) (alollini, 2026-11-29; the same report twice, the tested patch is in #335's comment) | AltiVec interpreter (`ppc-execute.cpp`) gives wrong results when vD is also a source: 18 instructions (vmrgh*, vpk*, vupkh*, vpkpx, vupkhpx, vperm, vsldoi, vsro) write vD element by element while still reading it. Fix: compute into a `powerpc_vr` temporary, then copy (PocketShaver 1.0b19 already does so for five of the seven executors). Tested by the author on master 0407cbd5: 18 wrong before, 0 after, unchanged results with distinct registers | hits our build exactly (no JIT on Apple silicon, every AltiVec instruction is interpreted), but none of our ports is PowerPC. Take it with the rebase once it is in master; apply the patch ourselves at once if a PowerPC port starts before that |
 
 ## Decided
 
