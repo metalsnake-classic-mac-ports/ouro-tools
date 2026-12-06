@@ -20,7 +20,8 @@ reminds when the date above is more than a month old.
    arm64; anything for scripting, headless runs, tracing, recording,
    deterministic time. Not: iOS, Android, Windows-only, JIT, Metal/gfxaccel,
    Mac OS X guests - unless a commit also fixes a generic bug.
-4. Look at Ploos-AS/MacSandbox and cat7/macemu-cat7 even when quiet (below), and at the other
+4. Look at Ploos-AS/MacSandbox, cat7/macemu-cat7 and alollini/ShapeShiftShaver
+   even when quiet (below), and at the other
    emulators under "Other emulators to watch".
    `changed` never lists a branch that has not moved since it entered
    `fork-heads.tsv`. Every branch that was there on 2026-11-06 was reviewed
@@ -181,3 +182,20 @@ hotplug; on macOS it restarts as root), sound input, a stand-in
 libusb. Nothing our runs need; watch it for fixes in the shared core.
 Found through adespoton's "2026 Emulator Rollup" on emaculation.com
 (2026-11-25, viewtopic.php?p=83172), which also listed the emulators above.
+
+## alollini/ShapeShiftShaver
+
+A SheepShaver fork by alollini (the author of the AltiVec reports #333 / #335
+under "Open"), created as its own repository, not a GitHub fork, so it is
+listed in `fork-check.sh` by hand; its history contains kanjitalk755's master
+(`0407cbd5`), but `ahead` cannot compare it. Added 2026-12-06, not reviewed
+yet: it is not in `fork-heads.tsv`, so the next `changed` lists its branches
+as new. State on 2026-12-06: branches `main` (`4eed33e9`, v0.1.21, several
+releases a day since 2026-11-29) and `dist` (release files); no licence file.
+Aim: run Mac OS 9.0.4 "bit for bit" like a real G4 (ROM 1.6), checked
+against a real G4 with its own processor test (ShapeShift Probe) before
+every release; macOS (arm64 / Intel), Linux and Windows builds. Look for:
+interpreter and AltiVec fixes in `ppc-execute.cpp` / `ppc-cpu.cpp` and
+other shared-core fixes that reach our build (most of it is its own
+frontend, slirp, profiles and installers). Matters most once a port's
+original is PowerPC.
