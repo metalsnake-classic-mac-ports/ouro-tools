@@ -260,10 +260,6 @@ in a venv, run with `python3 -I`.
 | `ppc/ppcdis.py`, `ppc/ppc_switch.py` | PowerPC disassembly with names; CodeWarrior switch tables |
 | `ppc/ppcmachine.py` | PowerPC code in Unicorn for differential tests |
 
-The method around them (how to find a game's loop, how to build a
-differential test) is in the classic-mac-port skill, which is not
-published yet.
-
 ## Fork check
 
 Once a month the forks of kanjitalk755/macemu are checked for changes
