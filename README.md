@@ -1,14 +1,14 @@
 # ouro-tools
 
 Tools shared by the [Ouro ports](https://github.com/metalsnake-classic-mac-ports)
-(Ouro-S.C.Out, Ouro-Harry-the-Handsome-Executive, ...): the emulators
+(Ouro-S.C.Out, Ouro-Quagmire, Ouro-Harry-the-Handsome-Executive): the emulators
 that run the original games, the analysis library that reads, disassembles
 and runs their code (`re/`), and the place for the Mac ROMs and system
 disks they need. The ports find this folder as `../ouro-tools` from their
 repository root, or through the environment variable `OURO_TOOLS`.
 
 This repository holds only the scripts and this description. **ROMs and
-system software are Apple's and are not here** - bring your own; the
+system software are Apple's and are not here**: bring your own; the
 emulator checkouts and builds are made by `build-emulators.sh`.
 `.gitignore` keeps all of them out of git.
 
@@ -31,7 +31,7 @@ kanjitalk755/macemu and where it comes from.
 | Path | What | Source |
 |---|---|---|
 | `../ouro-macemu/` | the [ouro-macemu](https://github.com/metalsnake-classic-mac-ports/ouro-macemu) checkout next to this folder (`OURO_MACEMU`): Basilisk II (68k Macs) is `BasiliskII/src/Unix/BasiliskII`, SheepShaver (PowerPC Macs) `SheepShaver/src/Unix/SheepShaver` | `build-emulators.sh` (clones it if missing) |
-| `systemless/bin/systemless` | [systemless](https://github.com/benletchford/systemless) 0.109.0 (a reimplemented Toolbox that runs 68k / PPC apps without ROM or System), built with its debugger socket - Homebrew's build has none | `build-emulators.sh` (needs cargo) |
+| `systemless/bin/systemless` | [systemless](https://github.com/benletchford/systemless) 0.109.0 (a reimplemented Toolbox that runs 68k / PPC apps without ROM or System), built with its debugger socket, which Homebrew's build lacks | `build-emulators.sh` (needs cargo) |
 | `retro68-build/toolchain/` | [Retro68](https://github.com/autc04/Retro68) (GCC for classic Macs, 68k only), for small programs the ports run on the Mac itself; source in `retro68/` | `build-retro68.sh` (about an hour; `brew install boost cmake gmp mpfr libmpc bison texinfo ninja`) |
 | `roms/PERFORMA.ROM` | a 68040 Mac ROM for Basilisk II, e.g. Performa 630 (1 MB) | yours |
 | `roms/newworld86.rom` | a New World ROM for SheepShaver | yours |
@@ -71,8 +71,9 @@ Without a window, driven from a script:
 Notes that cost time:
 - Basilisk II's default `frameskip 6` shows 10 images per second; the
   ports set 1.
-- With host input (osascript, cliclick) Basilisk II needs press - pause
-  (100–150 ms) - release clicks; the monitor's `click` does that itself.
+- With host input (osascript, cliclick) Basilisk II needs a click as
+  press, a pause of 100–150 ms, then release; the monitor's `click` does
+  that itself.
 - SheepShaver after a fresh Mac OS 9 install has no sound output
   selected in the Sound control panel: games that open a sound channel
   quit until it is selected.
@@ -98,8 +99,7 @@ Notes that cost time:
 [MAME](https://www.mamedev.org/) emulates the Macs at the hardware level
 (the real ROM, VIA, ASC sound, SCSI, the video chips, the ADB / Egret /
 Cuda microcontrollers) at their clock, where Basilisk II and SheepShaver
-patch the ROM and run as fast as the host. Use it next to them, not
-instead:
+patch the ROM and run as fast as the host. Use it alongside them, for:
 
 - **reading the running original**: the Lua script `re/mame/drive.lua`
   sends keys, takes screenshots, dumps the application's globals and
@@ -195,7 +195,7 @@ Old World ROMs, as MAME does for the 68k Macs. Not built here yet; tried
 2026-11-14, kept for when it is needed:
 - **What it adds**: a debugger with a **68k context** (`context 68k`:
   the registers and code of 68k programs running in a PowerPC Mac's 68k
-  emulator - no other emulator here shows that), a **deterministic
+  emulator; no other emulator here shows that), a **deterministic
   mode** (`--deterministic`: every run the same, the clock from a fixed
   date; `--deterministic-mode interactive` takes input), and hardware
   accuracy for PPC games that behave oddly in SheepShaver.
@@ -205,7 +205,7 @@ Old World ROMs, as MAME does for the 68k Macs. Not built here yet; tried
 - **ROMs** (4 MB Old World): the Power Mac 7200/7500/8500/9500 ROM
   (`96cd923d`, the user's `mac_oldworld_rom4mb.rom`: `-m pm7500`), and
   MAME's sets carry the 6100 (`pmac6100.zip`, `9feb69b3.rom`) and the
-  Beige G3 (`pwrmacg3.zip`) - the three machines it calls most complete.
+  Beige G3 (`pwrmacg3.zip`): the three machines it calls most complete.
 - **Build**: `git clone https://github.com/dingusdev/dingusppc`,
   `git submodule update --init --recursive`, then `cmake
   -DCMAKE_BUILD_TYPE=Release -DDPPC_68K_DEBUGGER=ON ..` and `make` in a
@@ -219,12 +219,14 @@ Old World ROMs, as MAME does for the 68k Macs. Not built here yet; tried
   `regs`, `context 68k`, `regs`, `disas 6,pc`, `dump 32c,0x910`
   (numbers as in C: `0x` hex, a leading `0` octal, otherwise decimal), `go`, `quit`.
 
-Checking a disk image: `fsck-hfs.sh IMAGE...` runs Apple's `fsck_hfs`
+## Checking a disk image
+
+`fsck-hfs.sh IMAGE...` runs Apple's `fsck_hfs`
 (part of macOS) read-only on a bare volume or a `.hd` disk and says OK,
 "OK (cosmetic)" (what hfsutils leaves: reserved catalog fields, unerased
 nodes), "not verified" or damaged; the disk scripts run it on what they
 build. `System70_boot.dsk` is damaged (a wrong block count, an invalid
-extent, orphaned blocks) - it boots, but copy nothing important onto it.
+extent, orphaned blocks): it boots, but copy nothing important onto it.
 
 ## Analysis library (`re/`)
 
@@ -239,7 +241,7 @@ in a venv, run with `python3 -I`.
 | `macres.py` | list / dump the resources of a MacBinary file |
 | `disasm.py`, `trapnames.py` | 68k disassembly with Toolbox trap names and jump table targets |
 | `xref.py` | callers of a 68k routine across segments |
-| `routine_map.py` | two applications of the same code (a game and its sequel, two versions): which routine of A is which of B - the same, constants only, changed, or one's only - and their globals paired (Quagmire → Sammy the Cyclebot) |
+| `routine_map.py` | two applications of the same code (a game and its sequel, two versions): which routine of A is which of B (the same, constants only, changed, or in one only), and their globals paired (Quagmire → Sammy the Cyclebot) |
 | `lockstep.py` | run a routine of two such applications instruction by instruction on the same random data (paired by access, so other table addresses and record sizes are covered) and report where they part: the evidence that a port can share it |
 | `thinkc_globals.py` | THINK C globals from DATA / ZERO / DREL |
 | `macsbug_syms.py` | 68k routine names from MacsBug symbols (CodeWarrior, MPW) |
@@ -248,11 +250,11 @@ in a venv, run with `python3 -I`.
 | `ppat.py` | colour pixel pattern (`ppat`) → PNG |
 | `ndif.py` | Disk Copy 6 image (NDIF, `rohd`/`hdro`, ADC compressed: the Legacy Recovery CD, Apple's downloads) → raw disk image; hdiutil no longer reads NDIF. hfsutils mounts only images of 800K or more: pad smaller ones |
 | `tomacbinary.py` | a macOS file with resource fork and Finder info (`unar -forks fork`) → MacBinary II for `hcopy -m` |
-| `imref.py` | Inside Macintosh offline - the 1992-96 books with X-Ref, the 1985 volumes I-III (`IM85`, OCR), the trap words of MPW's C interfaces: `lookup NAME` (routine, constant, field: trap, book, page and the text there), `lookup A976` / `_A9ED` (the routines on a trap, with selectors), `search WORDS`, `error -43`, `page Tb 3-120`; `build` once from `reference/` (Apple's, git-ignored: `im-pdf/`, `im-1985/`, `mpw/`; `brew install poppler`). The Inside Macintosh CD (August 1994, DocViewer format) holds the same books - the PDFs were printed from it - and adds nothing; `trapnames` writes `trapnames.py` (every trap MPW declares for one routine, names only, in git), which `disasm.py` uses where its own table has none |
+| `imref.py` | Inside Macintosh offline: the 1992-96 books with X-Ref, the 1985 volumes I-III (`IM85`, OCR), the trap words of MPW's C interfaces: `lookup NAME` (routine, constant, field: trap, book, page and the text there), `lookup A976` / `_A9ED` (the routines on a trap, with selectors), `search WORDS`, `error -43`, `page Tb 3-120`; `build` once from `reference/` (Apple's, git-ignored: `im-pdf/`, `im-1985/`, `mpw/`; `brew install poppler`). The Inside Macintosh CD (August 1994, DocViewer format) holds the same books (the PDFs were printed from it) and adds nothing; `trapnames` writes `trapnames.py` (every trap MPW declares for one routine, names only, in git), which `disasm.py` uses where its own table has none |
 | `mkscsidisk.py` | a bare HFS volume (a Basilisk II disk) → a bootable SCSI disk for MAME: driver descriptor, partition map, driver, Apple_HFS |
 | `mame/drive.lua` | MAME: timed keys, screenshots, globals dumps, registers and call chain (`run-mame.sh`, `MAME_DRIVE`) |
 | `machine.py` | 68k code in Unicorn for differential tests: segments, A5 globals, jump table, trap stubs; condition codes from stubs only through `set_ccr` (SR writes are refused: Unicorn loses them, checked at start-up) |
-| `ghidra/` | 68k: replace A-line traps, decompile all segments headless (`decompile_all.sh`: functions from the jump table and every LINK A6); `decompile_at.sh WORK SEG OFFSET...` decompiles single routines in that project without changing it - one Ghidra did not find (no LINK A6, an entry into another routine) is made for the run - with the Toolbox traps of each listed by name |
+| `ghidra/` | 68k: replace A-line traps, decompile all segments headless (`decompile_all.sh`: functions from the jump table and every LINK A6); `decompile_at.sh WORK SEG OFFSET...` decompiles single routines in that project without changing it, with the Toolbox traps of each listed by name; a routine Ghidra did not find (no LINK A6, an entry into another routine) is made for the run |
 | `ppc/pef_traceback.py` | PEF: routine starts and names from traceback tables |
 | `ppc/run_ghidra.sh`, `ppc/ghidra/` | PEF into Ghidra: names, TOC, TVectors, globals, a struct; decompile everything |
 | `ppc/ppcdis.py`, `ppc/ppc_switch.py` | PowerPC disassembly with names; CodeWarrior switch tables |
