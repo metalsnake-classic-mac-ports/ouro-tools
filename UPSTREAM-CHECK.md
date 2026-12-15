@@ -1,6 +1,6 @@
 # Upstream check: emulators and tools
 
-Last check: 2026-11-14
+Last check: 2026-12-15
 
 Once a month the emulators and tools we use or keep an eye on - but do not
 fork - are checked for changes worth having. The list, with what to look
@@ -51,12 +51,36 @@ when we need them.
 
 | Project | Commits | What | Note |
 |---|---|---|---|
-| MAME 0.290 (not released yet; 0.289 of 2026-07-30 is current) | `d0f88216fa`, `bbaf9fff54` | Cuda: MAME exits when the Mac shuts down; PRAM kept across a reset | would let scripts end with Special > Shut Down: clean disks without deleting `Shutdown Check` (Cuda machines only: Quadra 630, PowerMacs; not the Quadra 700). Wait for the release |
+| MAME 0.290 (still not released on 2026-12-15; 0.289 of 2026-07-30 is current, also in Homebrew) | `d0f88216fa`, `bbaf9fff54` | Cuda: MAME exits when the Mac shuts down; PRAM kept across a reset | would let scripts end with Special > Shut Down: clean disks without deleting `Shutdown Check` (Cuda machines only: Quadra 630, PowerMacs; not the Quadra 700). Wait for the release |
 | MAME 0.290 | `b7695f673a` | save state fixes (PowerPC DRC, MPC106, PCI, Cuda) | our save state hang was on the Quadra 700 (no Cuda): try again after the update |
 | MAME 0.290 | `146a66f90c`, `1bb1bd00f6`, `cd157c9c6a`, `b850d81a30` | 68k MMU state across reset; ASC interrupt on FIFO status write; four 53C96 SCSI differences; VIA PB7 | general accuracy, comes with the update |
+| MAME 0.290 | `b4d7ff30e2`, `9517a437cd` | Restart no longer hangs the Plus, Mac II and SE/30 (VIA, SWIM, 5380 reset by RESET); Mac II-family RAM mapped as the GLUE decodes it (MODE32) | scripts that restart the Plus or SE/30 without killing MAME; comes with the update |
+| MAME 0.290 | `3a471a0220` | ASC: the last wavetable sample held at the right scale when the chip is switched off | can change a recorded sound's tail (clicks); compare sound captures before and after the update |
+| MAME 0.290 | `09b87967d5` | 68881/68882 exception reporting and state frames | FPU accuracy, comes with the update |
 | MAME 0.290 | (wiki, Driver:Mac PPC) | Beige G3 working, more PowerMacs | for PPC games, next to SheepShaver and DingusPPC |
 
 ## Decided
+
+- 2026-12-15: second check, from 2026-11-14. Nothing to take now; MAME
+  0.290 is still not released (new commits for it under "Open").
+  Capstone: M68K fixes (PC-relative displacements, FTANH/FTST, FPU
+  branches) only on the 6.0 branch (`next`, alpha); 5.0.8 and 5.0.9 have
+  no M68K change, the venv's 5.0.7 stays, and our tools read `op_str`,
+  not the new `pc_offset`. Ghidra, Retro68, QEMU, Unicorn: nothing for
+  us. DingusPPC prepares 1.05 (display, MPC106 slots): verdict unchanged.
+  Snow: a month of NAT networking. systemless: v0.127-v0.140, control
+  tracking, clipping, PPC Appearance, 68k Gestalt / Drag Manager: wider
+  compatibility, verdict unchanged. AppleBridge now has `mac_mem_read`
+  (read-only RAM / ROM) and `mac_trace` (Toolbox calls recorded), both
+  through ABCore, a boot INIT that patches trap heads inside the guest;
+  the Toolbox reference still sits behind a login. Verdict unchanged:
+  the emulator's monitor or MAME read the original from outside without
+  changing it (the skill's related-projects.md is updated). The archive
+  tools (MacExtract yEnc / BinHex 1984, macextract.py SuperDisk!,
+  Aladdin Private File, rusty-backup) read more formats; nothing needed
+  now. Also looked at: sp00nznet/macrecomp (68k static recompilation to
+  C over a Toolbox HAL): another approach, not watched; two lessons went
+  into the skill.
 
 - 2026-11-14: the list widened from MAME and DingusPPC to all emulators
   and tools we use or watch (Snow, QEMU, systemless, Classetta, Unicorn,
