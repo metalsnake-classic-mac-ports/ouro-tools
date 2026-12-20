@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Monthly check of the emulators and tools we use or keep an eye on, but do
 not fork (see UPSTREAM-CHECK.md; the macemu forks have fork-check.sh): MAME,
-DingusPPC, Snow, QEMU, systemless, Unicorn, Capstone, Ghidra, Retro68, the
+DingusPPC, Snow, QEMU, systemless, the emulators we may use later (Granny Smith,
+POM68K, Livadix, Blue, ClassicMac), Unicorn, Capstone, Ghidra, Retro68, the
 archive and disk tools, and the projects we may take ideas from.
 
   upstream-check.py changed    what is new since upstream-state.json: releases,
@@ -84,6 +85,27 @@ PROJECTS = {
     "theeggcrusher2/Classetta-weekly": {
         "group": "emulator",
         "why": "Python Toolbox runtime for 68k apps (read only, no licence): trap tracing, ideas for stubs",
+    },
+    # emulators that could replace or back up one of ours (moved from FORK-CHECK.md on 2026-12-20)
+    "pappadf/granny-smith": {
+        "group": "emulator",
+        "why": "hardware-level Lisa to Beige G3 with Lua breakpoints / watchpoints and a headless build: try next to MAME",
+    },
+    "habib256/pom68k": {
+        "group": "emulator",
+        "why": "68k Macs with Moira as accuracy oracle and a GUI debugger: a remote or scripting interface would change the verdict",
+    },
+    "md0-code/Livadix": {
+        "group": "emulator",
+        "why": "chip-level 68k / Old World PPC, headless runs: a macOS build or a debugger would change the verdict",
+    },
+    "mcbridet/Blue": {
+        "group": "emulator",
+        "why": "Mac OS 8.5-9.2.2 with reproducible runs: a deterministic SheepShaver replacement for a later PPC game",
+    },
+    "amcchord/ClassicMac": {
+        "group": "emulator",
+        "why": "app around its own QEMU (q800, G4): q800 fixes, a headless or scripted mode",
     },
     # analysis tools we use
     "unicorn-engine/unicorn": {

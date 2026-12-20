@@ -47,6 +47,20 @@ update, run the S.C.Out check in the README ("MAME") again. Python tools
 differential tests. DingusPPC and Snow are not built here yet: build them
 when we need them.
 
+## Emulators to watch
+
+Emulators that could replace or back up one of ours, not used yet (moved
+here from `FORK-CHECK.md` on 2026-12-20). `upstream-check.py` lists their
+releases and commits with the others; note what changed in "Seen".
+
+| Project | Seen | What | Why not yet | Look for |
+|---|---|---|---|---|
+| [md0-code/Livadix](https://github.com/md0-code/Livadix) | 2026-11-25: first public version v0.37.27 (one squashed commit, GPL-3.0, C) | Chip-level emulator of 125 68k and Old World PowerPC Macs and the Pippin, with Apple's ROMs; 68k with Motorola's cycle timing, PowerPC a flat cost per instruction. Headless runs: `--hidden`, `--frames N --screenshot`, `--key CODE@N` (ADB), `--wav`, `--unthrottled` | Windows and Linux builds only (no macOS); no debugger, memory access or monitor port, so it replaces neither emumonitor nor MAME's Lua nor Unicorn; unknown author and history. Would only be a second hardware-level reference where Basilisk II / SheepShaver differ from real hardware (timing, sound chip, VIA) - MAME covers that today | a macOS build, a debugger or scripting of the running machine; release binaries are not run, only builds from source after asking |
+| [pappadf/granny-smith](https://github.com/pappadf/granny-smith) | 2026-11-26: v0.10.1, active since 2026-02 (MIT, C) | Browser-first hardware-level emulator of 24 models, Lisa 2 to Beige G3 and the Apple Network Server, with unpatched ROMs; NuBus / PCI video cards (Rage 128 and Voodoo2 3D over WebGPU). An object model of every subsystem, reachable from a console and from **Lua scripts: breakpoints, watchpoints, logpoints**; a native headless build (`make headless`) | not built or tried yet; browser first (the native build is a CLI) | the strongest candidate here: when a hardware-level comparison is needed, try it next to MAME (headless build on macOS, Lua reading the running original) |
+| [mcbridet/Blue](https://github.com/mcbridet/Blue) | 2026-11-26: first commits 2026-11-15 (GPL-2.0-only, C) | Runs Mac OS 8.5 - 9.2.2 by replacing only the NanoKernel; the machine looks like an original iMac (New World, boots the "Mac OS ROM" file). PowerPC JIT on Apple silicon, RAVE / OpenGL on Metal, InputSprocket pads; runs without a window, input scripts, and **reproducible runs** in instruction time (the same run every time, down to the instruction) | our ports are 68k games; only Mac OS 8.5+; very new | a deterministic SheepShaver replacement for a later PowerPC game (screenshots and input scripted, the same run twice) |
+| [habib256/pom68k](https://github.com/habib256/pom68k) | 2026-11-26: v0.3, first commit 2026-11-22 | 68k Macs, 58 profiles from the 128K to the Quadra 950; Moira interpreter as accuracy oracle (the Plus cycle-exact) plus a JIT; firmware-level ADB / Egret / Cuda with user dumps; **debugger window** (registers, memory, disassembly, breakpoints, watchpoints, histories), save states; macOS Universal 2 builds | four days old; its debugger is a GUI, nothing drives it from outside | a scripting or remote interface to the debugger, a headless mode that reads memory |
+| [amcchord/ClassicMac](https://github.com/amcchord/ClassicMac) | 2026-12-09: v5.4.1, active since 2026-06 (MIT; many `codex/*` and `agent/*` branches, several releases a week) | A macOS / Windows / Linux app around its own QEMU builds (11.0.2, 10.0.13, 11.1.50 for the G5): 68040 Quadra 800 (`q800`, System 7.1 - Mac OS 8.1), Power Mac G4 (Mac OS 8/9 and X), G5, Pippin, experimental Power Mac 7500 (Copland); emulated ATI Radeon 3D, Platinum UI, ready-made Mac OS images. Sister project [amcchord/RetroBoot](https://github.com/amcchord/RetroBoot) (the same QEMU stack as a boot-to-Mac-OS appliance) | an app around QEMU, not a tool for driving a run; not built or tried yet. Its patches are against QEMU, not macemu, so nothing to take into `ouro` | QEMU itself brings what Basilisk II lacks: a gdb stub (breakpoints, memory) and the QMP / HMP monitor (screenshots, input, `stop` / `cont`) - a hardware-level 68040 Mac next to MAME, if `q800` runs a port's original. Watch for `q800` fixes (timing, sound, video) and a headless or scripted mode |
+
 ## Open (to decide)
 
 | Project | Commits | What | Note |
@@ -60,6 +74,12 @@ when we need them.
 | MAME 0.290 | (wiki, Driver:Mac PPC) | Beige G3 working, more PowerMacs | for PPC games, next to SheepShaver and DingusPPC |
 
 ## Decided
+
+- 2026-12-20: Granny Smith, POM68K, Livadix, Blue and ClassicMac moved
+  here from `FORK-CHECK.md` (they are not macemu forks) and into
+  `PROJECTS`. `changed` lists from the last snapshot (2026-12-15), so at
+  the next check also look at their commits between the "Seen" date and
+  2026-12-15.
 
 - 2026-12-15: second check, from 2026-11-14. Nothing to take now; MAME
   0.290 is still not released (new commits for it under "Open").
