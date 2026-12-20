@@ -15,6 +15,9 @@ reminds when the date above is more than a month old.
    scratch clone of ouro-macemu; never build or run fork code without
    asking). Also check kanjitalk755's `master` for new commits and whether
    `ouro` rebases onto it cleanly.
+   For a fork that is new or carries many commits of its own, read its
+   README too: a feature can hide behind commit subjects the triage does
+   not flag (basilisk68k's gdb stub, 2026-12-20).
 3. Worth taking: fixes in the shared core (CPU, interrupts, timers, sound,
    video, ADB, extfs, disks, prefs) that reach the Unix/SDL build on macOS
    arm64; anything for scripting, headless runs, tracing, recording,
@@ -41,6 +44,7 @@ the source named), add it to ouro-macemu's README list, rebuild with
 
 | Fork | Commit | What | Note |
 |---|---|---|---|
+| nerdistmonk/basilisk68k | `f32f0127` (gdb stub, 761 lines in `src/Unix/gdb_stub.cpp`, hooked into `uae_cpu`'s `newcpu.cpp` through a spcflag), `a9a4a797` / `b0da99f4` (CPU speed limit), the fs-uae CPU / FPU fixes from `28d08822` on | Its own Basilisk II line (fork since 2026-11-27, Linux x86-64 and CMake only, no 68000 / 24-bit / Classic ROM). **A gdb remote stub** in place of cxmon: stop the Mac, step, breakpoints (`Z0` / `Z1`), read and write registers and memory, over TCP on 127.0.0.1. A **CPU speed limit** at a real 68030 / 68040's speed (calibrated against MacBench). CPU exception and FPU fixes ported from fs-uae (paranoia like QEMU) | **Missed at first** on 2026-12-20 (judged by commit subjects, which named neither "gdb" nor "debug" in the filter; its README shows it). The gdb stub is what TODO.md's harness check and input recording need from Basilisk II without MAME, and it hooks into `uae_cpu`, which arm64 also runs since `ea8daf51`: port it into `ouro`, driven from Python (the gdb remote protocol; no m68k gdb needed on macOS). The speed limit: for games that run too fast on an unthrottled CPU. The CPU fixes: only if a game hits one |
 | asvitkine/macemu | `9f2d3607` (in its `master` as `67bc7bcc`, #43) | Basilisk II SDL2 / SDL3: input delivered before the VBL, the frame presented after | changes in which frame scripted input reaches the Mac; probably comes upstream with the next merge of asvitkine's fixes. Then compare a scripted run before and after |
 | asvitkine/macemu | `de049e0e` (`0c1b8f23`, #45) | kpx_cpu: decode-cache invalidation for self-modifying code | SheepShaver's interpreter, which our build uses: take it (or wait for upstream) when a port's original is PowerPC |
 | alollini/ShapeShiftShaver, LoetLuemmel/macemu | `14e5bc0b`, `d370aeab`, `ff07a98d`, `10d1fde9`, `c8309750`, `ae9bcf1d`; `d44141a4` | PowerPC interpreter accuracy found against a real G4: FPU results and FPSCR bits, single precision rounded once, `fnmadd` on arm64, patched code inside a cached block, Execute68k's SR supervisor bit | for a PowerPC port; mixed into release commits (ShapeShiftShaver), would need splitting |
@@ -72,12 +76,7 @@ the source named), add it to ouro-macemu's README list, rebuild with
   old build too: started with `SCOUT_FPS=1`, Basilisk II does not end on
   the monitor's `quit` nor on SIGTERM (without it, `quit` ends it);
   SheepShaver ends.
-- 2026-12-20, not taken: nerdistmonk/basilisk68k (a fork since
-  2026-11-27, 184 commits): its own Basilisk II line, x86-64 only, without
-  68000 / 24-bit / Classic ROM support. Its CPU fixes ported from fs-uae
-  (address errors on odd vectors and jump targets, `MOVEM` to `-(An)` with
-  An in the list, trace, RTE frames) and FPU flag fixes are in `uae_cpu`,
-  which arm64 now runs too: look there if a game hits one. asvitkine's
+- 2026-12-20, not taken: asvitkine's
   new branches are cleanups, the launcher / imgui / sandbox, gfxaccel,
   Windows and a unified VM ("chameleon"); its fixes reach upstream by
   merge. cat7 (SCSI bus, vmnet, CD insert, SDL3 dynamic refresh),
