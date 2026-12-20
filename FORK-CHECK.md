@@ -1,6 +1,6 @@
 # macemu fork check
 
-Last check: 2026-11-25
+Last check: 2026-12-20
 
 Once a month the forks of kanjitalk755/macemu are checked for changes worth
 taking into [ouro-macemu](https://github.com/metalsnake-classic-mac-ports/ouro-macemu)
@@ -41,10 +41,41 @@ the source named), add it to ouro-macemu's README list, rebuild with
 
 | Fork | Commit | What | Note |
 |---|---|---|---|
+| kanjitalk755/macemu | `master` `98321066` (37 commits since `0407cbd5`) | asvitkine's fixes merged (SDL3 init, PRAM, timer thread lifecycle `92f6dd6a`, ExtFS sizes, `snprintf`), **Basilisk II on arm64 now runs `uae_cpu` with the MPFR FPU instead of `uae_cpu_2021`** (`ea8daf51`), IEEE FPU rounding (`34303ba6`, `8aec957b`; not our FPU core), cxmon, serial and SheepShaver net fixes | `ouro` rebases cleanly (18 commits; our copy of the Mach timer fix drops out, it is upstream as `2d6e326e`). Ready in ouro-macemu as the local branch `ouro-rebase-test` (`ce94ea99`, with the README updated); built and tested 2026-12-20 (see "Decided"). Moving `ouro` there needs a force push: waits for the user |
+| asvitkine/macemu | `9f2d3607` (in its `master` as `67bc7bcc`, #43) | Basilisk II SDL2 / SDL3: input delivered before the VBL, the frame presented after | changes in which frame scripted input reaches the Mac; probably comes upstream with the next merge of asvitkine's fixes. Then compare a scripted run before and after |
+| asvitkine/macemu | `de049e0e` (`0c1b8f23`, #45) | kpx_cpu: decode-cache invalidation for self-modifying code | SheepShaver's interpreter, which our build uses: take it (or wait for upstream) when a port's original is PowerPC |
+| alollini/ShapeShiftShaver, LoetLuemmel/macemu | `14e5bc0b`, `d370aeab`, `ff07a98d`, `10d1fde9`, `c8309750`, `ae9bcf1d`; `d44141a4` | PowerPC interpreter accuracy found against a real G4: FPU results and FPSCR bits, single precision rounded once, `fnmadd` on arm64, patched code inside a cached block, Execute68k's SR supervisor bit | for a PowerPC port; mixed into release commits (ShapeShiftShaver), would need splitting |
 | RandoOnSteam/PocketShaver | `dab4f849`, `3d8c410e`, `495096d4`, `4c08ce77` | SoundBase emulation and VIA redirect (behind `MACEMU_USEVIASOUNDBASE`, ~120 lines in `audio.cpp`): sound for games that write the sound buffer and VIA directly (Populous) | watch: would matter if a port's original plays sound through SoundBase; mixed with SFL / SDL3 changes, would need splitting |
 | kanjitalk755/macemu | issues [#333](https://github.com/kanjitalk755/macemu/issues/333) / [#335](https://github.com/kanjitalk755/macemu/issues/335) (alollini, 2026-11-29; the same report twice, the tested patch is in #335's comment) | AltiVec interpreter (`ppc-execute.cpp`) gives wrong results when vD is also a source: 18 instructions (vmrgh*, vpk*, vupkh*, vpkpx, vupkhpx, vperm, vsldoi, vsro) write vD element by element while still reading it. Fix: compute into a `powerpc_vr` temporary, then copy (PocketShaver 1.0b19 already does so for five of the seven executors). Tested by the author on master 0407cbd5: 18 wrong before, 0 after, unchanged results with distinct registers | hits our build exactly (no JIT on Apple silicon, every AltiVec instruction is interpreted), but none of our ports is PowerPC. Take it with the rebase once it is in master; apply the patch ourselves at once if a PowerPC port starts before that |
 
 ## Decided
+
+- 2026-12-20, tested, not yet taken: `ouro` rebased onto `98321066` in a
+  test branch (see "Open"), built in a scratch clone (the binaries the
+  ports use were not touched). Basilisk II (`uae_cpu` + MPFR now) next to
+  the current build, both headless with the same steps: System 7.5 boot,
+  the Kalisto logo, the title and S.C.Out level 1 give byte-identical
+  screenshots; both run level 1 at 60 game frames and 60 Mac ticks per
+  second (`SCOUT_FPS=1`), and the Sound Manager plays through the audio
+  component (calls 1, 257). SheepShaver boots Mac OS 9.0.4 to the Finder
+  with the Unix volume. Not tested: an FPU-heavy game (the CPU core
+  changed), Quagmire and Harry. Found on the way, in the old build too:
+  the monitor's `quit` (and SIGTERM) does not end Basilisk II started with
+  `SCOUT_FPS=1`; SheepShaver ends.
+- 2026-12-20, not taken: nerdistmonk/basilisk68k (a fork since
+  2026-11-27, 184 commits): its own Basilisk II line, x86-64 only, without
+  68000 / 24-bit / Classic ROM support. Its CPU fixes ported from fs-uae
+  (address errors on odd vectors and jump targets, `MOVEM` to `-(An)` with
+  An in the list, trace, RTE frames) and FPU flag fixes are in `uae_cpu`,
+  which arm64 now runs too: look there if a game hits one. asvitkine's
+  new branches are cleanups, the launcher / imgui / sandbox, gfxaccel,
+  Windows and a unified VM ("chameleon"); its fixes reach upstream by
+  merge. cat7 (SCSI bus, vmnet, CD insert, SDL3 dynamic refresh),
+  spc6486 `bookmac` (Old World interrupt returns, the POSIX timer path,
+  not ours on macOS), LoetLuemmel's `pocketshaver/*` (iOS, PocketBasilisk,
+  a control port), guimaraeslucas (x86-64 JIT), taquitos (GTK),
+  takasky85 (ImageWriter): nothing our runs need. ekoeppen, silverdr and
+  yhaenggi are upstream now.
 
 - 2026-11-25, not taken: RandoOnSteam `41ca2f49` ("a host of stalls,
   hangs, crashes"). Its `adb.cpp` part fixes PocketShaver's own ADB rewrite
@@ -176,9 +207,8 @@ Found through adespoton's "2026 Emulator Rollup" on emaculation.com
 A SheepShaver fork by alollini (the author of the AltiVec reports #333 / #335
 under "Open"), created as its own repository, not a GitHub fork, so it is
 listed in `fork-check.sh` by hand; its history contains kanjitalk755's master
-(`0407cbd5`), but `ahead` cannot compare it. Added 2026-12-06, not reviewed
-yet: it is not in `fork-heads.tsv`, so the next `changed` lists its branches
-as new. State on 2026-12-06: branches `main` (`4eed33e9`, v0.1.21, several
+(`0407cbd5`), but `ahead` cannot compare it. Added 2026-12-06, reviewed 2026-12-20
+(its PowerPC accuracy fixes are under "Open"). State on 2026-12-06: branches `main` (`4eed33e9`, v0.1.21, several
 releases a day since 2026-11-29) and `dist` (release files); no licence file.
 Aim: run Mac OS 9.0.4 "bit for bit" like a real G4 (ROM 1.6), checked
 against a real G4 with its own processor test (ShapeShift Probe) before

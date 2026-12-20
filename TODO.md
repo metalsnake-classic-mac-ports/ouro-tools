@@ -2,6 +2,11 @@
 
 Open work only; remove items when done.
 
+- **Basilisk II does not end on the monitor's `quit`** (nor on SIGTERM)
+  when started with `SCOUT_FPS=1`; only `kill -9` stops it (found
+  2026-12-20, old and rebased build alike; SheepShaver ends). Probably the
+  S.C.Out speed thread keeps it alive: find out and fix in ouro-macemu.
+
 - **Test systems: what is left.** `system755.dsk` / `system711.dsk` are
   full installs with MacsBug, StuffIt Expander and Disk Copy (7.5.5) and
   boot in Basilisk II and MAME. Open: whether 7.5.5 plays sound in
