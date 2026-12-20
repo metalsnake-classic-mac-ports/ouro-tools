@@ -31,7 +31,7 @@ kanjitalk755/macemu and where it comes from.
 | Path | What | Source |
 |---|---|---|
 | `../ouro-macemu/` | the [ouro-macemu](https://github.com/metalsnake-classic-mac-ports/ouro-macemu) checkout next to this folder (`OURO_MACEMU`): Basilisk II (68k Macs) is `BasiliskII/src/Unix/BasiliskII`, SheepShaver (PowerPC Macs) `SheepShaver/src/Unix/SheepShaver` | `build-emulators.sh` (clones it if missing) |
-| `systemless/bin/systemless` | [systemless](https://github.com/benletchford/systemless) 0.109.0 (a reimplemented Toolbox that runs 68k / PPC apps without ROM or System), built with its debugger socket, which Homebrew's build lacks | `build-emulators.sh` (needs cargo) |
+| `systemless/bin/systemless` | [systemless](https://github.com/benletchford/systemless), the newest release (a reimplemented Toolbox that runs 68k / PPC apps without ROM or System), built with its debugger socket, which Homebrew's build lacks | `build-emulators.sh` (needs cargo) |
 | `retro68-build/toolchain/` | [Retro68](https://github.com/autc04/Retro68) (GCC for classic Macs, 68k only), for small programs the ports run on the Mac itself; source in `retro68/` | `build-retro68.sh` (about an hour; `brew install boost cmake gmp mpfr libmpc bison texinfo ninja`) |
 | `roms/PERFORMA.ROM` | a 68040 Mac ROM for Basilisk II, e.g. Performa 630 (1 MB) | yours |
 | `roms/newworld86.rom` | a New World ROM for SheepShaver | yours |
@@ -270,6 +270,17 @@ lists every branch with commits upstream lacks, moved or not, and
 `fork-triage.py` narrows those to the commits that touch our build. In Claude Code a
 SessionStart hook (`fork-check.sh hook`, in the user settings) reminds when
 the check is due.
+
+## Keeping the tools current
+
+Daily (asked 2026-12-20): `brew-check.sh run` updates Homebrew and lists
+what is outdated, Homebrew's packages and the systemless built here
+against the newest on crates.io; then `brew upgrade` and, when this
+systemless lags, `build-emulators.sh systemless`. A SessionStart hook in
+Claude Code (`brew-check.sh hook`) reminds once a day in sessions under
+the ports folder. systemless matters most: each release fixes its own
+Toolbox, and every fix removes a difference between a port and the
+original seen through systemless that is systemless's, not the game's.
 
 ## Upstream check
 
