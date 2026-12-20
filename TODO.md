@@ -27,7 +27,9 @@ Open work only; remove items when done.
   measured and compared with the harness's dump. Needs a way to reach a
   level or state in the original quickly (patched start level, a saved
   state, or memory reads/writes in the monitor) - a patched New Game in
-  Quagmire went black and hung in level 8.
+  Quagmire went black and hung in level 8. Since 2026-12-20 Basilisk II
+  has a gdb stub (ouro-macemu `docs/gdbstub.md`): breakpoints and memory
+  reads and writes from a Python script, so this check can run there too.
   MAME does most of this already (README, "MAME"): `re/mame/drive.lua`
   sends keys and dumps globals at emulated times; S.C.Out's level 1 map
   from the running original matched the harness's `emu_level1.json`
