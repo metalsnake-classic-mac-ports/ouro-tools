@@ -257,6 +257,7 @@ in a venv, run with `python3 -I`.
 | `ghidra/` | 68k: replace A-line traps, decompile all segments headless (`decompile_all.sh`: functions from the jump table and every LINK A6); `decompile_at.sh WORK SEG OFFSET...` decompiles single routines in that project without changing it, with the Toolbox traps of each listed by name; a routine Ghidra did not find (no LINK A6, an entry into another routine) is made for the run |
 | `ppc/pef_traceback.py` | PEF: routine starts and names from traceback tables |
 | `ppc/run_ghidra.sh`, `ppc/ghidra/` | PEF into Ghidra: names, TOC, TVectors, globals, a struct; decompile everything |
+| `ppc/match68k.py` | names for PPC routines without traceback, from the 68k build's MacsBug names |
 | `ppc/ppcdis.py`, `ppc/ppc_switch.py` | PowerPC disassembly with names; CodeWarrior switch tables |
 | `ppc/ppcmachine.py` | PowerPC code in Unicorn for differential tests |
 
