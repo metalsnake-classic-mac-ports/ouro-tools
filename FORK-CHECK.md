@@ -38,7 +38,10 @@ reminds when the date above is more than a month old.
 
 Taking a change: commit it onto `ouro` (cherry-pick `-x`, or a port with
 the source named), add it to ouro-macemu's README list, rebuild with
-`build-emulators.sh`, test, push.
+`build-emulators.sh`, test, push. Read the source fork's licence and
+credit terms (README, LICENSE, credits files) before the first change
+from it, and do what they ask: basilisk68k asks forks to keep its
+`docs/credits.md` (kept in ouro-macemu since 2026-12-21, after the fact).
 
 ## Open (to decide)
 
