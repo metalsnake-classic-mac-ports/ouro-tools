@@ -94,6 +94,13 @@ the source named), add it to ouro-macemu's README list, rebuild with
   between two runs of the same build too. Still open there: `03c2a7d`,
   `42ea3ff`, `6435729` (odd-address faults, by hand) and the FPU failures
   (our MPFR FPU; basilisk68k's FPU fixes are for x87); the speed limit.
+- 2026-12-21, taken: basilisk68k v3.05's two ClkNoMem fixes (`8b55f62`
+  D0 left alone, `0e7c248` reads set only D2's low byte; by hand, the
+  context differed). They hit the IIci ROM (garbled multi-byte PRAM reads,
+  PRAM reset at every boot); our Performa ROM with System 7.5 was not
+  affected, checked through the gdb stub before and after. Found on the
+  way and fixed in ouro-macemu: the macOS Unix build ignored the `xpram`
+  pref and shared `~/.basilisk_ii_xpram` between all runs.
 - 2026-12-20, not taken: asvitkine's
   new branches are cleanups, the launcher / imgui / sandbox, gfxaccel,
   Windows and a unified VM ("chameleon"); its fixes reach upstream by
