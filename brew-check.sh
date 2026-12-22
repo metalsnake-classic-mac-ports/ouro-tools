@@ -9,7 +9,8 @@
 #                        against the newest on crates.io; notes today's date
 #   brew-check.sh due    prints "due" when the last run was not today
 #   brew-check.sh hook   Claude Code SessionStart hook: a reminder in the
-#                        context when due, only in sessions under the ports folder
+#                        context when due, only in sessions under the ports folder or
+#                        the Atari ST ports folder next to it
 #
 # Upgrading is done after reading the list (brew upgrade; build-emulators.sh
 # systemless), see README.md, "Keeping the tools current".
@@ -38,7 +39,7 @@ due)
     ;;
 hook)
     case "${CLAUDE_PROJECT_DIR:-$started_in}/" in
-    "$(cd .. && pwd)"/*) ;;
+    "$(cd .. && pwd)"/* | "$(cd ../.. && pwd)"/metalsnake-classic-atarist-ports/*) ;;
     *) exit 0 ;;
     esac
     [ -n "$("$self" due)" ] || exit 0

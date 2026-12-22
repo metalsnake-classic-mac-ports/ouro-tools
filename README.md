@@ -279,7 +279,7 @@ what is outdated, Homebrew's packages and the systemless built here
 against the newest on crates.io; then `brew upgrade` and, when this
 systemless lags, `build-emulators.sh systemless`. A SessionStart hook in
 Claude Code (`brew-check.sh hook`) reminds once a day in sessions under
-the ports folder. systemless matters most: each release fixes its own
+the ports folder or the Atari ST ports folder next to it. systemless matters most: each release fixes its own
 Toolbox, and every fix removes a difference between a port and the
 original seen through systemless that is systemless's, not the game's.
 
